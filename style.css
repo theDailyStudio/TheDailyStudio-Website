@@ -31,6 +31,8 @@ img{max-width:100%;display:block}
 h1,h2,h3,h4{font-family:"Inter Tight","Inter",var(--sans);line-height:1.1;font-weight:800;letter-spacing:-0.02em}
 
 /* ---- Header ---- */
+/* Sprungmarken: Abschnitt landet unter der Kopfleiste (70 px + 1 px Linie), mit etwas Luft. */
+[id]{scroll-margin-top:83px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
 .nav .logo{height:26px;width:auto}
@@ -133,14 +135,18 @@ h2.center{font-size:clamp(26px,4.2vw,38px);text-align:center;margin-top:10px}
 /* Kopfhöhe angeglichen: Ninas Datei hat mehr Rand um die Figur, deshalb ist sie
    etwas höher dargestellt (Tim 500, Nina 510), nicht beschnitten. */
 .coach .fig{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:auto;max-width:none}
+/* Gleich große Köpfe, gleich hoch über der Bühnenkante (gemessen im Alphakanal, 12/2026):
+   Scheitel bis Kinn Tim 154 von 1174 px, Nina 144 von 1024 px. Höhen im Verhältnis
+   1174/154 zu 1024/144; Nina 7 px angehoben, damit beide Scheitel gleich weit herausragen. */
 .coach.tim .fig{height:500px}
-.coach.nina .fig{height:510px}
-.coach .bub{position:absolute;left:22px;right:22px;bottom:-34px;display:flex;gap:12px;align-items:center;z-index:2}
-.coach .bub .av{width:62px;height:62px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);flex:none}
+.coach.nina .fig{height:467px;bottom:7px}
+/* Blase unter der Bühne, Oberkante liegt 34 px auf ihr (lange Texte, 12/2026). */
+.coach .bub{position:relative;z-index:2;margin:-34px 22px 0;display:flex;gap:12px;align-items:flex-start}
+.coach .bub .av{width:62px;height:62px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);flex:none;margin-top:4px}
 .coach .bub .msg{background:var(--ink);border-radius:16px;padding:12px 15px;box-shadow:0 6px 18px rgba(13,27,62,.25)}
 .coach .bub .who{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:3px}
 .coach .bub .msg p{font-size:14.5px;line-height:1.45;color:#EAEEF6;margin:0}
-.coach .body{padding:58px 22px 26px}
+.coach .body{padding:24px 22px 26px}
 .coach .role{font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--label)}
 .coach h3{font-size:24px;margin:4px 0 10px}
 .coach .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -148,7 +154,8 @@ h2.center{font-size:clamp(26px,4.2vw,38px);text-align:center;margin-top:10px}
 .coach p{color:var(--muted);font-size:15px}
 @media(max-width:680px){.coaches{grid-template-columns:1fr;gap:96px;margin-top:84px}
   .coach .stage{height:380px}.coach .bigname{font-size:170px}
-  .coach.tim .fig{height:430px}.coach.nina .fig{height:439px}}
+  .coach.tim .fig{height:430px}.coach.nina .fig{height:401px;bottom:6px}
+  .coach .bub{margin:-34px 14px 0}.coach .bub .av{width:52px;height:52px}}
 
 /* ---- Buddy ---- */
 .buddy{background:var(--ink);color:#fff;border-radius:26px;padding:56px 32px;text-align:center;position:relative;overflow:hidden}
