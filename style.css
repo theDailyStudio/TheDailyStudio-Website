@@ -1,3 +1,12 @@
+/* Schriften lokal (seit 12/2026): keine Anfrage an Google. Dieselben Schnitte wie
+   in der App, Lizenz assets/fonts/OFL.txt. */
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/InterTight-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/InterTight-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/InterTight-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal;font-display:swap}
 /* The Daily Studio — Website v2
    An das echte App-Design angelehnt: Navy-Basis (#0D1B3E), Buttons Navy (#1A2E5A),
    helle Karten (#F4F6FB), Teal nur im echten Lift-UI, Gold nur im echten Feier-UI.
