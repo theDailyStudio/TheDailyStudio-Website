@@ -5,7 +5,7 @@
 :root{
   --ink:#0D1B3E; --navy:#0D1B3E; --accent:#1A2E5A; --accent2:#1A3A6E;
   --teal:#249689; --gold:#F4C64B; --flame:#EF4E23; --cream:#FCE9C9;
-  --paper:#FFFFFF; --card:#F4F6FB; --line:#E0E4EF;
+  --paper:#FFFFFF; --orange:#EE3F00; --card:#F4F6FB; --line:#E0E4EF;
   --muted:#5E6B85; --label:#8892AA; --danger:#D64550; --red:#E8431C;
   --maxw:1100px; --radius:20px;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -109,14 +109,37 @@ h2.center{font-size:clamp(26px,4.2vw,38px);text-align:center;margin-top:10px}
 .award small{color:var(--muted);font-size:12.5px}
 
 /* ---- Coaches ---- */
-.coaches{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:42px}
-.coach{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
-.coach .photo{aspect-ratio:1/1;width:100%;object-fit:cover}
-.coach .body{padding:22px 22px 26px}
+.coaches{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:96px}
+.coach{background:var(--paper);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+/* Bühne: Figur ragt oben aus der Karte (Hand links, Shaker rechts). Nur die Fläche
+   wird beschnitten, nicht die Figur; die Rundung der Karte trägt die Fläche selbst. */
+.coach .stage{position:relative;height:440px}
+.coach .panel{position:absolute;inset:-1px -1px 0;border-radius:22px 22px 0 0;overflow:hidden}
+.coach.tim .panel{background:var(--accent)}
+.coach.nina .panel{background:var(--orange)}
+.coach .bigname{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);font-family:"Inter Tight","Inter",var(--sans);
+  font-weight:800;font-size:230px;letter-spacing:-.04em;line-height:1;white-space:nowrap;pointer-events:none}
+.coach.tim .bigname{color:#22396B}
+.coach.nina .bigname{color:#FF5A1F}
+/* Kopfhöhe angeglichen: Ninas Datei hat mehr Rand um die Figur, deshalb ist sie
+   etwas höher dargestellt (Tim 500, Nina 510), nicht beschnitten. */
+.coach .fig{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:auto;max-width:none}
+.coach.tim .fig{height:500px}
+.coach.nina .fig{height:510px}
+.coach .bub{position:absolute;left:22px;right:22px;bottom:-34px;display:flex;gap:12px;align-items:center;z-index:2}
+.coach .bub .av{width:62px;height:62px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);flex:none}
+.coach .bub .msg{background:var(--ink);border-radius:16px;padding:12px 15px;box-shadow:0 6px 18px rgba(13,27,62,.25)}
+.coach .bub .who{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:3px}
+.coach .bub .msg p{font-size:14.5px;line-height:1.45;color:#EAEEF6;margin:0}
+.coach .body{padding:58px 22px 26px}
 .coach .role{font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--label)}
 .coach h3{font-size:24px;margin:4px 0 10px}
+.coach .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.coach .tags span{background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink)}
 .coach p{color:var(--muted);font-size:15px}
-@media(max-width:680px){.coaches{grid-template-columns:1fr}}
+@media(max-width:680px){.coaches{grid-template-columns:1fr;gap:96px;margin-top:84px}
+  .coach .stage{height:380px}.coach .bigname{font-size:170px}
+  .coach.tim .fig{height:430px}.coach.nina .fig{height:439px}}
 
 /* ---- Buddy ---- */
 .buddy{background:var(--ink);color:#fff;border-radius:26px;padding:56px 32px;text-align:center;position:relative;overflow:hidden}
