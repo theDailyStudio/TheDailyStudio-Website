@@ -199,6 +199,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:40px 0 56px}
 .doc{max-width:760px;margin:0 auto;padding:56px 0}
 .doc h1{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
 .doc .updated{color:var(--muted);font-size:14px;margin-bottom:32px}
+.doc .klein{color:var(--muted);font-size:14px;margin-top:24px}
 .doc h2{font-size:22px;margin:34px 0 10px}
 .doc h3{font-size:17px;margin:22px 0 8px}
 .doc p,.doc li{color:#2A2F36;font-size:16px;margin-bottom:12px}
